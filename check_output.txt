@@ -1,0 +1,98 @@
+=== SECTION 1: DATA_INTEGRITY ===
+  OK runs_production.json.gz: gz_bytes=2787 raw_bytes=14296 mtime=0 gz_sha256=58e021c25d49d889... raw_sha256=d3b984a918ed4cda...
+  OK runs_smoke.json.gz: gz_bytes=1092 raw_bytes=5147 mtime=0 gz_sha256=dc64ae51b26014d0... raw_sha256=0d1641423ca69f1d...
+  OK ghost_and_solver_audit.json.gz: gz_bytes=5187 raw_bytes=19900 mtime=0 gz_sha256=3e460e687077c2ee... raw_sha256=f98112020e9833d9...
+  OK 16/16 production runs schema+algebra replay (max_rel_err <= [6.784e-8, 6.785e-8])
+
+=== SECTION 2: THM1_SOLVER_AND_GHOST_AUDIT ===
+  Exact k_f_eff = (9+6*sqrt(2)+4*sqrt(3))/16 = [1.525842787782, 1.525842787783]
+  Exact L_force = 2*pi/k_f_eff = [4.117845794790, 4.117845794791]
+  Defect D1 (16 prod seeds): E_A(0)/E_B(0) in [0.03779, 0.14243], g_A in [-0.08665, -0.02711]
+  OK 6/6 dynamic FFTW3 ghost-decoupling tests (max|c2r(b_A)| <= 2.78e-17, relerr <= 2.04e-13)
+  Smoke bias highlight: smoke_Pm1_s1001 (sample_every=20) g_tot=-0.02613 vs g_H=-0.01338 (bias=-0.01275, 95.3% more negative, max E_A/E_B=0.095)
+  --- 16 Production Runs (Universal Conversions & Ghost Audit) ---
+    N128_eta0.020_Pm1.000    Rm_Isk=[70.42, 70.43] Rm_W=[46.15, 46.16] Re_lam=[35.55, 35.56] Rm_Sch=[42.13, 42.14] keta=[3.179, 3.180][OK   ] eps_i/f=[1.014, 1.015] eps_v/i=[1.022, 1.023] n_turn=[13.67, 13.68] gA=[-0.0477, -0.0476] gE_n=+0.0412+/-0.0624
+    N128_eta0.020_Pm0.500    Rm_Isk=[72.94, 72.95] Rm_W=[47.80, 47.81] Re_lam=[55.52, 55.53] Rm_Sch=[51.37, 51.38] keta=[1.917, 1.918][OK   ] eps_i/f=[0.980, 0.981] eps_v/i=[0.999, 1.000] n_turn=[14.13, 14.14] gA=[-0.0571, -0.0570] gE_n=-0.1882+/-0.0660
+    N128_eta0.020_Pm0.250    Rm_Isk=[73.90, 73.91] Rm_W=[48.43, 48.44] Re_lam=[79.53, 79.54] Rm_Sch=[52.71, 52.72] keta=[1.132, 1.133][UNDER] eps_i/f=[0.973, 0.974] eps_v/i=[1.033, 1.034] n_turn=[14.33, 14.34] gA=[-0.0438, -0.0437] gE_n=-0.1888+/-0.0745
+    N128_eta0.020_Pm0.125    Rm_Isk=[73.29, 73.30] Rm_W=[48.03, 48.04] Re_lam=[112.58, 112.59] Rm_Sch=[52.81, 52.82] keta=[0.679, 0.680][UNDER] eps_i/f=[0.964, 0.965] eps_v/i=[1.006, 1.007] n_turn=[14.21, 14.22] gA=[-0.0459, -0.0458] gE_n=-0.3833+/-0.0373
+    N128_eta0.035_Pm1.000    Rm_Isk=[37.97, 37.98] Rm_W=[24.88, 24.89] Re_lam=[23.49, 23.50] Rm_Sch=[18.39, 18.40] keta=[4.793, 4.794][OK   ] eps_i/f=[1.059, 1.060] eps_v/i=[1.016, 1.017] n_turn=[12.87, 12.88] gA=[-0.0765, -0.0764] gE_n=-0.1951+/-0.0929
+    N128_eta0.035_Pm0.500    Rm_Isk=[39.58, 39.59] Rm_W=[25.93, 25.94] Re_lam=[37.54, 37.55] Rm_Sch=[23.49, 23.50] keta=[2.906, 2.907][OK   ] eps_i/f=[0.971, 0.972] eps_v/i=[1.023, 1.024] n_turn=[13.44, 13.45] gA=[-0.0720, -0.0719] gE_n=-0.3292+/-0.0802
+    N128_eta0.035_Pm0.250    Rm_Isk=[40.23, 40.24] Rm_W=[26.37, 26.38] Re_lam=[56.00, 56.01] Rm_Sch=[26.13, 26.14] keta=[1.746, 1.747][OK   ] eps_i/f=[0.942, 0.943] eps_v/i=[1.013, 1.014] n_turn=[13.65, 13.66] gA=[-0.0867, -0.0866] gE_n=-0.4143+/-0.1123
+    N128_eta0.035_Pm0.125    Rm_Isk=[43.13, 43.14] Rm_W=[28.27, 28.28] Re_lam=[87.48, 87.49] Rm_Sch=[31.88, 31.89] keta=[1.017, 1.018][UNDER] eps_i/f=[1.044, 1.045] eps_v/i=[0.990, 0.991] n_turn=[14.66, 14.67] gA=[-0.0723, -0.0722] gE_n=-0.3209+/-0.0598
+    N192_eta0.020_Pm1.000    Rm_Isk=[70.10, 70.11] Rm_W=[45.94, 45.95] Re_lam=[34.50, 34.51] Rm_Sch=[39.68, 39.69] keta=[4.719, 4.720][OK   ] eps_i/f=[1.076, 1.077] eps_v/i=[1.004, 1.005] n_turn=[13.60, 13.61] gA=[-0.0426, -0.0425] gE_n=+0.0175+/-0.0856
+    N192_eta0.020_Pm0.500    Rm_Isk=[71.80, 71.81] Rm_W=[47.05, 47.06] Re_lam=[53.74, 53.75] Rm_Sch=[48.14, 48.15] keta=[2.875, 2.876][OK   ] eps_i/f=[0.944, 0.945] eps_v/i=[1.039, 1.040] n_turn=[13.93, 13.94] gA=[-0.0448, -0.0447] gE_n=-0.2160+/-0.0883
+    N192_eta0.020_Pm0.250    Rm_Isk=[74.99, 75.00] Rm_W=[49.14, 49.15] Re_lam=[79.01, 79.02] Rm_Sch=[52.03, 52.04] keta=[1.669, 1.670][OK   ] eps_i/f=[1.101, 1.102] eps_v/i=[0.981, 0.982] n_turn=[14.56, 14.57] gA=[-0.0437, -0.0436] gE_n=-0.1756+/-0.0798
+    N192_eta0.020_Pm0.125    Rm_Isk=[73.25, 73.26] Rm_W=[48.00, 48.01] Re_lam=[114.29, 114.30] Rm_Sch=[54.42, 54.43] keta=[1.027, 1.028][UNDER] eps_i/f=[0.929, 0.930] eps_v/i=[1.011, 1.012] n_turn=[11.36, 11.37] gA=[-0.0456, -0.0455] gE_n=-0.2996+/-0.0522
+    N256_eta0.020_Pm0.0625   Rm_Isk=[79.63, 79.64] Rm_W=[52.18, 52.19] Re_lam=[173.69, 173.70] Rm_Sch=[62.85, 62.86] keta=[0.776, 0.777][UNDER] eps_i/f=[1.123, 1.124] eps_v/i=[1.012, 1.013] n_turn=[12.37, 12.38] gA=[-0.0451, -0.0450] gE_n=-0.2921+/-0.0539
+    N192_eta0.035_Pm0.0625   Rm_Isk=[42.55, 42.56] Rm_W=[27.88, 27.89] Re_lam=[120.53, 120.54] Rm_Sch=[30.26, 30.27] keta=[0.908, 0.909][UNDER] eps_i/f=[0.991, 0.992] eps_v/i=[1.040, 1.041] n_turn=[11.55, 11.56] gA=[-0.0737, -0.0736] gE_n=-0.3752+/-0.1156
+    N192_eta0.012_Pm1.000    Rm_Isk=[124.47, 124.48] Rm_W=[81.57, 81.58] Re_lam=[50.46, 50.47] Rm_Sch=[84.90, 84.91] keta=[3.214, 3.215][OK   ] eps_i/f=[1.109, 1.110] eps_v/i=[0.978, 0.979] n_turn=[14.47, 14.48] gA=[-0.0272, -0.0271] gE_n=+0.2036+/-0.0851
+    N256_eta0.012_Pm0.250    Rm_Isk=[123.92, 123.93] Rm_W=[81.21, 81.22] Re_lam=[103.08, 103.09] Rm_Sch=[88.55, 88.56] keta=[1.538, 1.539][OK   ] eps_i/f=[1.010, 1.011] eps_v/i=[1.011, 1.012] n_turn=[11.54, 11.55] gA=[-0.0336, -0.0335] gE_n=-0.0796+/-0.0235
+  Summary: pos=3/16 (pos >2sig: 1/16), neg=13/16, kmax*etaK<1.5: 6/16
+  Rm_Isk in [37.97, 124.48], Rm_W in [24.88, 81.58], Re_lambda in [23.49, 173.70], Rm_Sch in [18.39, 88.56]
+  n_spin in [3.57, 4.41], n_turn in [11.36, 14.67]
+  --- Resolution Pairs (eta=0.020, N=128 vs N=192, distinct seeds) ---
+    _Pm1.000: d(gE_n)=[-0.0237, -0.0236] se_comb=[0.1059, 0.1060] z=[-0.224, -0.223] (keta: 3.179 -> 4.720)
+    _Pm0.500: d(gE_n)=[-0.0279, -0.0278] se_comb=[0.1102, 0.1103] z=[-0.253, -0.252] (keta: 1.918 -> 2.875)
+    _Pm0.250: d(gE_n)=[0.0132, 0.0133] se_comb=[0.1091, 0.1092] z=[0.121, 0.122] (keta: 1.133 -> 1.669)
+    _Pm0.125: d(gE_n)=[0.0836, 0.0837] se_comb=[0.0641, 0.0642] z=[1.303, 1.304] (keta: 0.680 -> 1.028)
+
+=== SECTION 3: THM2_ENERGY_AND_DISSIPATION_BOUNDS ===
+  Certified Z_3(4) (R=100 + cube tail) = [16.5269, 16.5379]
+  C_4 = Z_3(4)^(1/4) = [2.0162, 2.0167], C_4^2 = Z_3(4)^(1/2) = [4.0653, 4.0667]
+  Periodic H^1 anti-dynamo threshold: ||grad u||_2 / (eta k_1^2) <= 1/C_4^2 = [0.24590, 0.24599]
+  Explicit periodic 3D GN constant (c0=[2.07, 2.09]): C_L <= [23.547923, 23.547924]
+  Prefactor 27*C_L^4/128 = [64858.1109, 64858.1110] (gamma_E <= pref * eps_v^2 / (Pm^2 * eta^5))
+    N192_eta0.012_Pm1.000    ||gu||_2/eta=[396.3, 396.4] CB_min=[92.9, 93.0] diss_UB(gE)=[1.920e+13, 1.921e+13] diss_UB(gE*L/U)=[5.293e+13, 5.294e+13]
+    N256_eta0.012_Pm0.250    ||gu||_2/eta=[769.2, 769.3] CB_min=[92.1, 92.2] diss_UB(gE)=[2.725e+14, 2.726e+14] diss_UB(gE*L/U)=[7.547e+14, 7.548e+14]
+    N192_eta0.020_Pm1.000    ||gu||_2/eta=[183.8, 183.9] CB_min=[49.1, 49.2] diss_UB(gE)=[1.483e+12, 1.484e+12] diss_UB(gE*L/U)=[4.356e+12, 4.357e+12]
+    N192_eta0.020_Pm0.125    ||gu||_2/eta=[484.8, 484.9] CB_min=[53.6, 53.7] diss_UB(gE)=[7.170e+13, 7.171e+13] diss_UB(gE*L/U)=[2.015e+14, 2.016e+14]
+    N256_eta0.020_Pm0.0625   ||gu||_2/eta=[754.1, 754.2] CB_min=[63.4, 63.5] diss_UB(gE)=[4.194e+14, 4.195e+14] diss_UB(gE*L/U)=[1.084e+15, 1.085e+15]
+    N192_eta0.035_Pm0.0625   ||gu||_2/eta=[310.2, 310.3] CB_min=[31.6, 31.7] diss_UB(gE)=[2.103e+13, 2.104e+13] diss_UB(gE*L/U)=[5.816e+13, 5.817e+13]
+
+=== SECTION 4: THM3_KAZANTSEV_PM0_CERTIFIED ===
+  Kneser c(s=0   ) = [0.250000, 0.250000], c(s)-1/4 = [0.000000, 0.000000]
+  Kneser c(s=1/3 ) = [1.333333, 1.333334], c(s)-1/4 = [1.083333, 1.083334]
+  Kneser c(s=0.39) = [1.534074, 1.534076], c(s)-1/4 = [1.284074, 1.284076]
+  Kneser c(s=1   ) = [4.000000, 4.000000], c(s)-1/4 = [3.750000, 3.750000]
+  Sharp s=1/3 : X_c(jump)=[20.471674151950, 20.471674151951], X_c(nojump)=[17.5641280969, 17.5641280970], Rm_c^Sch(C0=6.9+/-0.2)=[93.80, 99.41]
+  Sharp s=0.39: X_c(jump)=[14.636255192109, 14.636255192110], X_c(nojump)=[12.5818467907, 12.5818467908], Rm_c^Sch(C0=6.9+/-0.2)=[69.81, 73.99]
+  Sharp s=0.5 : X_c(jump)=[9.006103842455, 9.006103842456], X_c(nojump)=[7.7694192473, 7.7694192474], Rm_c^Sch(C0=6.9+/-0.2)=[45.27, 47.98]
+  Sharp s=1.0 : X_c(jump)=[3.123264386078, 3.123264386079], X_c(nojump)=[2.7306240249, 2.7306240250], Rm_c^Sch(C0=6.9+/-0.2)=[16.33, 17.32]
+  Sharp delta-jump shift in Rm_c at s=1/3: (X_j/X_nj)^(4/3) = [1.2265, 1.2266] (+22.7%)
+  BC04 Dirichlet R_D(beta=2.0) = [4.4643843700, 4.4643843701]
+  BC04 Dirichlet R_D(beta=4/3) = [31.5899112737, 31.5899112738]
+  BC04 Dirichlet R_D(beta=1.3) = [40.2766130613, 40.2766130614]
+  Smooth s=1/3  (validated ODE+Riccati): X_c in [43.203, 43.215], Rm_c^Sch in [253.92, 269.18]
+  Smooth s=0.39 (validated ODE+Riccati): X_c in [30.192, 30.201], Rm_c^Sch in [191.01, 202.50]
+  Sharp Pm=0 s=1/3 X=1.5*X_c: gamma_E*Lambda^2/b_inf in [0.45756, 0.45760] (> 0 certified)
+  Sharp Pm=0 s=1/3 X=2.0*X_c: gamma_E*Lambda^2/b_inf in [0.79453, 0.79460] (> 0 certified)
+  Sharp Pm=0 s=1/3 X=3.0*X_c: gamma_E*Lambda^2/b_inf in [1.29714, 1.29727] (> 0 certified)
+  Near-threshold secant slope (X=1.005*X_c, s=1/3): g_log in [0.7949, 0.7956] (b_inf/Lambda^2 units)
+  Universal high-Rm eigenvalue g_*(beta=4/3) in [0.19262, 0.19272] (gamma_E*r_d^2/(2*eta) in [0.09631, 0.09636])
+  --- Two-scale Batchelor-Kolmogorov Sharp X_c(Pm) -> X_c(0) (s=1/3) ---
+    Pm=1.0   : X_c(Pm) in [20.151283, 20.151289], X_c(Pm)/X_c(0) in [0.984349, 0.984350]
+    Pm=0.25  : X_c(Pm) in [20.469047, 20.469052], X_c(Pm)/X_c(0) in [0.999871, 0.999872]
+    Pm=0.0625: X_c(Pm) in [20.471660, 20.471665], X_c(Pm)/X_c(0) in [0.999999, 1.000000]
+    Pm=0.01  : X_c(Pm) in [20.471672, 20.471676], X_c(Pm)/X_c(0) in [0.999999, 1.000001]
+    Pm=0.0001: X_c(Pm) in [20.471672, 20.471676], X_c(Pm)/X_c(0) in [0.999999, 1.000001]
+    Pm=0     : X_c(0)  = [20.471674, 20.471675] (convergence verified within < 1e-5 for Pm <= 0.01)
+
+=== SECTION 5: TAMPER_TESTS ===
+=== SECTION 1: DATA_INTEGRITY ===
+  REJECT T1_bad_gz_sha256: AssertionError
+  REJECT T2_perturbed_gamma_E_norm: AssertionError
+
+=== SECTION 2: THM1_SOLVER_AND_GHOST_AUDIT ===
+  Exact k_f_eff = (9+6*sqrt(2)+4*sqrt(3))/16 = [1.525842787782, 1.525842787783]
+  Exact L_force = 2*pi/k_f_eff = [4.117845794790, 4.117845794791]
+  REJECT T3_corrupted_eA0_sum: AssertionError
+
+=== SECTION 2: THM1_SOLVER_AND_GHOST_AUDIT ===
+  REJECT T4_corrupted_kf_eff: AssertionError
+  REJECT T5_shifted_sharp_Xc_20.5: AssertionError
+  REJECT T6_shifted_smooth_Xc_45.0: AssertionError
+  REJECT T7_shifted_Z3_4: AssertionError
+  REJECT T8_privacy_string_leak: AssertionError
+  TAMPER_SUMMARY: 8/8 rejected
+
+ALL_CHECKS_PASSED
