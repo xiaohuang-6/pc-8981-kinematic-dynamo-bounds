@@ -3,7 +3,7 @@
   "problem_number": 8981,
   "title": "Certified spectral-solver audit, periodic energy-dissipation bounds, and Kraichnan-Kazantsev eigenvalues at vanishing viscosity for kinematic fluctuation dynamo (partial result)",
   "claim_type": "partial_result",
-  "which_open_part": "Establishes (1) Theorem 1: line-by-line audit of both pseudospectral MHD solve.cpp snapshots (8 initial N=128^3 + 8 extended N=192^3,256^3 runs), exact FLINT arb forcing wavenumber k_f_eff = (9+6*sqrt(2)+4*sqrt(3))/16 in [1.525842787782, 1.525842787783], proof and dynamic FFTW3 verification (6 tests, max|c2r(b_A)| <= 2.78e-17, relerr <= 2.04e-13) of Defect D1 (missing Hermitian symmetrization of b_k on k_z=0, creating uncoupled resistively decaying ghost energy E_A(0)/E_B(0) in [0.03779, 0.14243] across 16 production seeds and 95.3% more negative slope in dynamic test run smoke_Pm1_s1001 with sample_every=20), universal Reynolds-number conversions (Rm_Isk in [37.97, 124.48], Rm_W in [24.88, 81.58], Rm_Sch in [18.39, 88.56], Re_lambda in [23.49, 173.70]), Kolmogorov resolution audit (6/16 fail kmax*etaK >= 1.5), and 4 matched N=128 vs N=192 comparisons; (2) Theorem 2: certified 3D Epstein zeta Z_3(4) in [16.5269, 16.5379], periodic H^1 anti-dynamo threshold ||grad u||_2/(eta*k_1^2) <= [0.24590, 0.24599], Childress-Backus L^infty velocity bounds, and a self-contained periodic 3D Gagliardo-Nirenberg constant C_L <= 23.547924 (c_0 = 2.08) yielding gamma_E <= 64858.1110 * eps_visc^2 / (Pm^2 * eta^5) (explicit Pm^{-2} divergence as Pm -> 0); and (3) Theorem 3: 120-digit FLINT arb certification of the Kraichnan-Kazantsev equation at Pm = 0 and Pm -> 0, including exact Kneser roughness criticality s > 0 (c(1/3)=4/3), exact 2F1 Sharp-model thresholds with zero-node ground-state proofs (X_c(1/3) in [20.471674151950, 20.471674151951], X_c(0.39) in [14.636255192109, 14.636255192110]), Boldyrev-Cattaneo Dirichlet zeros R_D(beta), validated Lohner fundamental-matrix Taylor ODE + Riccati-tail Smooth-model thresholds with lower-bracket zero-node checks (X_c(1/3) in [43.203, 43.215], X_c(0.39) in [30.192, 30.201]), strictly positive finite Sharp-model growth rates gamma_E*Lambda^2/b_inf > 0 at X/X_c in {1.5, 2.0, 3.0}, near-threshold secant slope [0.7949, 0.7956], universal high-Rm resistive-scale eigenvalue g_*(4/3) in [0.19262, 0.19272], and two-scale Batchelor-Kolmogorov convergence X_c(Pm) -> X_c(0) for Pm in [1e-4, 1]. Does NOT determine lim_{Pm->0} gamma_E*L/U at fixed supercritical Rm for full 3D incompressible Navier-Stokes turbulence.",
+  "which_open_part": "Establishes (1) Theorem 1: line-by-line audit of both pseudospectral MHD solve.cpp snapshots (8 initial N=128^3 + 8 extended N=192^3,256^3 runs), exact FLINT arb forcing wavenumber k_f_eff = (9+6*sqrt(2)+4*sqrt(3))/16 in [1.525842787782, 1.525842787783], proof and dynamic FFTW3 verification (6 tests, max|c2r(b_A)| <= 2.78e-17, relerr <= 2.04e-13) of Defect D1 (missing Hermitian symmetrization of b_k on k_z=0, creating uncoupled resistively decaying ghost energy E_A(0)/E_B(0) in [0.03779, 0.14243] across 16 production seeds and 95.3% more negative slope in dynamic test run smoke_Pm1_s1001 with sample_every=20), universal Reynolds-number conversions (Rm_Isk in [37.97, 124.48], Rm_W in [24.88, 81.58], Rm_Sch in [18.39, 88.56], Re_lambda in [23.49, 173.70]), Kolmogorov resolution audit (6/16 fail kmax*etaK >= 1.5), and 4 matched N=128 vs N=192 comparisons; (2) Theorem 2: certified 3D Epstein zeta Z_3(4) in [16.5269, 16.5379], periodic H^1 anti-dynamo threshold ||grad u||_2/(eta*k_1^2) <= [0.24590, 0.24599], Childress-Backus L^infty velocity bounds, and a self-contained periodic 3D Gagliardo-Nirenberg constant C_L <= 23.547924 (c_0 = 2.08) yielding the instantaneous bound gamma_E(t) <= 64858.1110 * eps_visc(t)^2 / (Pm^2 * eta^5) (explicit Pm^{-2} divergence at fixed instantaneous dissipation; second time moment control required for mean growth at fixed mean power; archived-run values at eps_visc_meas are illustrative substitutions only, since eps_visc_meas^2 <= mean(eps_v^2) by Jensen); and (3) Theorem 3: building on and crediting Kopyev et al. (arXiv:2509.13206v3, App. A Eq. 34, Secs. IV & V.1; arXiv:2512.22061, Table 3) for the regular 2F1 solution, cutoff delta-jump analysis, near-onset logarithmic law, and leading-digit Sharp/Smooth thresholds, provides 120-digit FLINT arb certified finite-X refinements with zero-node ground-state proofs (Sharp X_c(1/3) in [20.471674151950, 20.471674151951], X_c(0.39) in [14.636255192109, 14.636255192110]; Smooth validated Lohner-Taylor ODE + Riccati tail X_c(1/3) in [43.203, 43.215], X_c(0.39) in [30.192, 30.201]; near-threshold finite-X secant slope [0.7949, 0.7956] vs. asymptotic c/(1+s)=559/732=0.7637), plus additional model calculations: Sharp s=0.5 and 1.0, Boldyrev-Cattaneo Dirichlet zeros R_D(beta), strictly positive finite Sharp-model growth rates gamma_E*Lambda^2/b_inf > 0 at X/X_c in {1.5, 2.0, 3.0}, ground-state eigenvalue g_*(4/3) in [0.19262, 0.19272] of the specified infinite-inertial-range model S(x)=1+x^{4/3} on (0,inf) (finite-X -> inf convergence not proved), and five individual sampled brackets of the two-scale Batchelor-Kolmogorov Sharp threshold at Pm in {1.0, 0.25, 0.0625, 0.01, 1e-4} (numerical evidence for Pm -> 0, not a uniform proof for 0 < Pm <= 0.01). Does NOT determine lim_{Pm->0} gamma_E*L/U at fixed supercritical Rm for full 3D incompressible Navier-Stokes turbulence.",
   "main_results": {
     "theorem1_solver_and_ghost_audit": {
       "solver_sha256_initial": "962a85c5e4b0d44ddcacb51ac18f04837413ff3905305683cf50b03c66099f95",
@@ -32,10 +32,12 @@
       "H1_anti_dynamo_threshold_inv_C4_sq": "[0.24590, 0.24599]",
       "periodic_3D_GN_CL_c0_2p08": "[23.547923, 23.547924]",
       "dissipation_prefactor_27_CL4_over_128": "[64858.1109, 64858.1110]",
-      "diss_UB_gE_N192_eta0p020_Pm1": "[1.483e+12, 1.484e+12]",
-      "diss_UB_gE_N256_eta0p020_Pm0p0625": "[4.194e+14, 4.195e+14]"
+      "bound_scope": "instantaneous: gamma_E(t) <= pref * eps_visc(t)^2 / (Pm^2 * eta^5); Pm^{-2} at fixed instantaneous dissipation; time-averaged mean growth requires control of mean(eps_visc^2); values below at eps_visc_meas are illustrative substitutions only (not certified upper bounds; eps_visc_meas^2 <= mean(eps_visc^2) by Jensen)",
+      "diss_illus_gE_N192_eta0p020_Pm1": "[1.483e+12, 1.484e+12]",
+      "diss_illus_gE_N256_eta0p020_Pm0p0625": "[4.194e+14, 4.195e+14]"
     },
     "theorem3_kazantsev_pm0_certified": {
+      "prior_work_credited": "Kopyev, Sirota, Il'yn & Zybin (arXiv:2509.13206v3, Phys. Rev. E 113, 035101 (2026), App. A Eq. 34, Sec. III Eq. 14, Secs. IV & V.1) for regular 2F1 solution, cutoff delta-jump analysis, and near-onset log formula; Kopyev, Il'yn, Sirota & Zybin (arXiv:2512.22061, A&A 708, A165 (2026), Table 3) for Sharp and Smooth leading-digit thresholds",
       "kneser_c_1_3": "[1.333333, 1.333334]",
       "kneser_c_0p39": "[1.534074, 1.534076]",
       "sharp_Xc_jump_1_3": "[20.471674151950, 20.471674151951]",
@@ -56,9 +58,12 @@
       "sharp_pm0_ghat_1p5Xc": "[0.45756, 0.45760]",
       "sharp_pm0_ghat_2p0Xc": "[0.79453, 0.79460]",
       "sharp_pm0_ghat_3p0Xc": "[1.29714, 1.29727]",
-      "sharp_pm0_near_threshold_slope": "[0.7949, 0.7956]",
-      "universal_g_star_4_3": "[0.19262, 0.19272]",
-      "universal_g_star_over_2_4_3": "[0.09631, 0.09636]",
+      "sharp_pm0_near_threshold_slope_X1p005Xc": "[0.7949, 0.7956]",
+      "kopyev_2509_eq24_asymptotic_slope_559_over_732": "[0.7636, 0.7637]",
+      "inf_inertial_range_g_star_4_3": "[0.19262, 0.19272]",
+      "inf_inertial_range_g_star_over_2_4_3": "[0.09631, 0.09636]",
+      "inf_inertial_range_scope": "eigenvalue of specified infinite-inertial-range model S(x)=1+x^{4/3} on (0,inf); finite-X -> inf convergence not proved",
+      "twoscale_scope": "five individual sampled brackets only (< 1e-5 proximity to X_c(0) checked at Pm=0.01 and 0.0001); Pm -> 0 convergence is numerical evidence without a uniform error bound on 0 < Pm <= 0.01",
       "twoscale_Xc_Pm1p0": "[20.151283, 20.151289]",
       "twoscale_Xc_Pm0p25": "[20.469047, 20.469052]",
       "twoscale_Xc_Pm0p0625": "[20.471660, 20.471665]",
@@ -71,7 +76,8 @@
     "All 16 audited DNS runs lie at Rm_Sch in [18.39, 88.56] (Rm_W in [24.88, 81.58]), below the low-Pm dynamo threshold; 13/16 decay and only 1/16 exceeds +2 sigma.",
     "Defect D1 (missing Hermitian symmetrization of b_k on k_z=0) injects uncoupled resistively decaying ghost energy into compute_energy(b_k); because E_B(t) time series were not archived, production-run biases cannot be removed post-hoc without re-running the 128^3-256^3 DNS.",
     "Six of 16 production runs fall below kmax*etaK >= 1.5, and fit windows span only 11.36-14.67 forcing eddy turnovers (short 5-block standard errors).",
-    "Theorem 3 certifies the Gaussian, delta-correlated-in-time Kazantsev closure rather than finite-correlation-time, non-Gaussian Navier-Stokes turbulence, and Theorem 2 energy-dissipation ceilings diverge as Pm^{-2}."
+    "Theorem 3 certifies the Gaussian, delta-correlated-in-time Kazantsev closure rather than finite-correlation-time, non-Gaussian Navier-Stokes turbulence, confines finite-Pm two-scale certification to five sampled brackets (Pm -> 0 convergence is numerical evidence without a uniform error bound on 0 < Pm <= 0.01), and certifies g_*(4/3) for the specified infinite-inertial-range model S(x)=1+x^{4/3} on (0,inf) without proving finite-X -> inf convergence.",
+    "Theorem 2's single-time energy-dissipation bound scales as Pm^{-2} at fixed instantaneous dissipation, requires second-time-moment control mean(eps_visc^2) to apply to mean growth at fixed mean power, and archived-run values evaluated at sampled mean eps_visc_meas are illustrative substitutions only (eps_visc_meas^2 <= mean(eps_visc^2) by Jensen)."
   ],
   "verification": {
     "script": "verify.sh",
@@ -104,7 +110,10 @@
     "https://arxiv.org/abs/2306.03991",
     "https://doi.org/10.1007/s11214-023-00981-z",
     "https://arxiv.org/abs/2305.02787",
+    "https://doi.org/10.1051/0004-6361/202558806",
     "https://arxiv.org/abs/2512.22061",
+    "https://doi.org/10.1103/wfb9-n2zl",
+    "https://arxiv.org/abs/2509.13206v3",
     "https://arxiv.org/abs/2607.02743",
     "https://doi.org/10.1088/1674-4527/ae8426",
     "https://arxiv.org/abs/2607.02009",

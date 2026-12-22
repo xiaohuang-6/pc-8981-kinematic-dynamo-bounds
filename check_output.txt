@@ -41,13 +41,17 @@
   C_4 = Z_3(4)^(1/4) = [2.0162, 2.0167], C_4^2 = Z_3(4)^(1/2) = [4.0653, 4.0667]
   Periodic H^1 anti-dynamo threshold: ||grad u||_2 / (eta k_1^2) <= 1/C_4^2 = [0.24590, 0.24599]
   Explicit periodic 3D GN constant (c0=[2.07, 2.09]): C_L <= [23.547923, 23.547924]
-  Prefactor 27*C_L^4/128 = [64858.1109, 64858.1110] (gamma_E <= pref * eps_v^2 / (Pm^2 * eta^5))
-    N192_eta0.012_Pm1.000    ||gu||_2/eta=[396.3, 396.4] CB_min=[92.9, 93.0] diss_UB(gE)=[1.920e+13, 1.921e+13] diss_UB(gE*L/U)=[5.293e+13, 5.294e+13]
-    N256_eta0.012_Pm0.250    ||gu||_2/eta=[769.2, 769.3] CB_min=[92.1, 92.2] diss_UB(gE)=[2.725e+14, 2.726e+14] diss_UB(gE*L/U)=[7.547e+14, 7.548e+14]
-    N192_eta0.020_Pm1.000    ||gu||_2/eta=[183.8, 183.9] CB_min=[49.1, 49.2] diss_UB(gE)=[1.483e+12, 1.484e+12] diss_UB(gE*L/U)=[4.356e+12, 4.357e+12]
-    N192_eta0.020_Pm0.125    ||gu||_2/eta=[484.8, 484.9] CB_min=[53.6, 53.7] diss_UB(gE)=[7.170e+13, 7.171e+13] diss_UB(gE*L/U)=[2.015e+14, 2.016e+14]
-    N256_eta0.020_Pm0.0625   ||gu||_2/eta=[754.1, 754.2] CB_min=[63.4, 63.5] diss_UB(gE)=[4.194e+14, 4.195e+14] diss_UB(gE*L/U)=[1.084e+15, 1.085e+15]
-    N192_eta0.035_Pm0.0625   ||gu||_2/eta=[310.2, 310.3] CB_min=[31.6, 31.7] diss_UB(gE)=[2.103e+13, 2.104e+13] diss_UB(gE*L/U)=[5.816e+13, 5.817e+13]
+  Prefactor 27*C_L^4/128 = [64858.1109, 64858.1110] (instantaneous: gamma_E(t) <= pref * eps_v(t)^2 / (Pm^2 * eta^5))
+  NOTE: Instantaneous inequality (time-averaged: bar_gamma_E <= pref * mean(eps_v^2) / (Pm^2 * eta^5)).
+  At fixed instantaneous eps_v, eta, L the ceiling scales as Pm^{-2}. By Jensen, eps_visc_meas^2 <= mean(eps_v^2),
+  so evaluating at sampled mean eps_visc_meas (and U_rms) gives ILLUSTRATIVE SUBSTITUTIONS ONLY — NOT certified
+  upper bounds on endpoint-mean or OLS-fitted gamma_E (no eps_v(t) time series or 2nd time moment is archived).
+    N192_eta0.012_Pm1.000    ||gu||_2_rms/eta=[396.3, 396.4] CB_illus=[92.9, 93.0] diss_illus(gE)=[1.920e+13, 1.921e+13] diss_illus(gE*L/U)=[5.293e+13, 5.294e+13]
+    N256_eta0.012_Pm0.250    ||gu||_2_rms/eta=[769.2, 769.3] CB_illus=[92.1, 92.2] diss_illus(gE)=[2.725e+14, 2.726e+14] diss_illus(gE*L/U)=[7.547e+14, 7.548e+14]
+    N192_eta0.020_Pm1.000    ||gu||_2_rms/eta=[183.8, 183.9] CB_illus=[49.1, 49.2] diss_illus(gE)=[1.483e+12, 1.484e+12] diss_illus(gE*L/U)=[4.356e+12, 4.357e+12]
+    N192_eta0.020_Pm0.125    ||gu||_2_rms/eta=[484.8, 484.9] CB_illus=[53.6, 53.7] diss_illus(gE)=[7.170e+13, 7.171e+13] diss_illus(gE*L/U)=[2.015e+14, 2.016e+14]
+    N256_eta0.020_Pm0.0625   ||gu||_2_rms/eta=[754.1, 754.2] CB_illus=[63.4, 63.5] diss_illus(gE)=[4.194e+14, 4.195e+14] diss_illus(gE*L/U)=[1.084e+15, 1.085e+15]
+    N192_eta0.035_Pm0.0625   ||gu||_2_rms/eta=[310.2, 310.3] CB_illus=[31.6, 31.7] diss_illus(gE)=[2.103e+13, 2.104e+13] diss_illus(gE*L/U)=[5.816e+13, 5.817e+13]
 
 === SECTION 4: THM3_KAZANTSEV_PM0_CERTIFIED ===
   Kneser c(s=0   ) = [0.250000, 0.250000], c(s)-1/4 = [0.000000, 0.000000]
@@ -58,7 +62,7 @@
   Sharp s=0.39: X_c(jump)=[14.636255192109, 14.636255192110], X_c(nojump)=[12.5818467907, 12.5818467908], Rm_c^Sch(C0=6.9+/-0.2)=[69.81, 73.99]
   Sharp s=0.5 : X_c(jump)=[9.006103842455, 9.006103842456], X_c(nojump)=[7.7694192473, 7.7694192474], Rm_c^Sch(C0=6.9+/-0.2)=[45.27, 47.98]
   Sharp s=1.0 : X_c(jump)=[3.123264386078, 3.123264386079], X_c(nojump)=[2.7306240249, 2.7306240250], Rm_c^Sch(C0=6.9+/-0.2)=[16.33, 17.32]
-  Sharp delta-jump shift in Rm_c at s=1/3: (X_j/X_nj)^(4/3) = [1.2265, 1.2266] (+22.7%)
+  Sharp delta-jump shift in Rm_c at s=1/3: (X_j/X_nj)^(4/3) = [1.2265, 1.2266] (+22.7%; ~20% in Kopyev et al. 2509.13206v3)
   BC04 Dirichlet R_D(beta=2.0) = [4.4643843700, 4.4643843701]
   BC04 Dirichlet R_D(beta=4/3) = [31.5899112737, 31.5899112738]
   BC04 Dirichlet R_D(beta=1.3) = [40.2766130613, 40.2766130614]
@@ -67,15 +71,16 @@
   Sharp Pm=0 s=1/3 X=1.5*X_c: gamma_E*Lambda^2/b_inf in [0.45756, 0.45760] (> 0 certified)
   Sharp Pm=0 s=1/3 X=2.0*X_c: gamma_E*Lambda^2/b_inf in [0.79453, 0.79460] (> 0 certified)
   Sharp Pm=0 s=1/3 X=3.0*X_c: gamma_E*Lambda^2/b_inf in [1.29714, 1.29727] (> 0 certified)
-  Near-threshold secant slope (X=1.005*X_c, s=1/3): g_log in [0.7949, 0.7956] (b_inf/Lambda^2 units)
-  Universal high-Rm eigenvalue g_*(beta=4/3) in [0.19262, 0.19272] (gamma_E*r_d^2/(2*eta) in [0.09631, 0.09636])
-  --- Two-scale Batchelor-Kolmogorov Sharp X_c(Pm) -> X_c(0) (s=1/3) ---
+  Near-threshold secant slope (X=1.005*X_c, s=1/3): g_log in [0.7949, 0.7956] (b_inf/Lambda^2 units; Kopyev et al. 2509.13206v3 Eq. 24 X>>1 slope c/(1+s) = 559/732 = [0.7636, 0.7637])
+  Infinite-inertial-range model eigenvalue [S(x)=1+x^(4/3) on (0,inf)]: g_*(beta=4/3) in [0.19262, 0.19272] (gamma_E*r_d^2/(2*eta) in [0.09631, 0.09636])
+  NOTE: Certified for the specified infinite-inertial-range model (Lambda=inf); finite-X -> inf convergence is not proved here.
+  --- Two-scale Batchelor-Kolmogorov Sharp: sampled brackets X_c(Pm) (s=1/3) ---
     Pm=1.0   : X_c(Pm) in [20.151283, 20.151289], X_c(Pm)/X_c(0) in [0.984349, 0.984350]
     Pm=0.25  : X_c(Pm) in [20.469047, 20.469052], X_c(Pm)/X_c(0) in [0.999871, 0.999872]
     Pm=0.0625: X_c(Pm) in [20.471660, 20.471665], X_c(Pm)/X_c(0) in [0.999999, 1.000000]
     Pm=0.01  : X_c(Pm) in [20.471672, 20.471676], X_c(Pm)/X_c(0) in [0.999999, 1.000001]
     Pm=0.0001: X_c(Pm) in [20.471672, 20.471676], X_c(Pm)/X_c(0) in [0.999999, 1.000001]
-    Pm=0     : X_c(0)  = [20.471674, 20.471675] (convergence verified within < 1e-5 for Pm <= 0.01)
+    Pm=0     : X_c(0)  = [20.471674, 20.471675] (sampled Pm=0.01 and 0.0001 each within < 1e-5 of X_c(0); Pm -> 0 approach is numerical evidence, not a uniform proof for 0 < Pm <= 0.01)
 
 === SECTION 5: TAMPER_TESTS ===
 === SECTION 1: DATA_INTEGRITY ===

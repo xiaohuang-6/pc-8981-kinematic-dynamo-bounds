@@ -18,20 +18,25 @@ Verifies:
      cube-inclusion integral tail, periodic H^1 anti-dynamo threshold,
      explicit zero-gap periodic 3D Gagliardo-Nirenberg constant C_L via
      Hausdorff-Young + split-shell Holder inequality, Childress-Backus
-     L^infty velocity bound, and L^2-dissipation growth-rate upper bounds
-     exhibiting explicit Pm^{-2} divergence as Pm -> 0.
-  4. THM3_KAZANTSEV_PM0_CERTIFIED: Exact FLINT arb certification of the
-     Kraichnan-Kazantsev kinematic dynamo equation (Kopyev et al. 2025
-     Eqs. 8-10; Boldyrev & Cattaneo 2004 Eqs. 6-7): Hardy/Kneser
+     L^infty velocity bound, and L^2-dissipation growth-rate inequality
+     exhibiting explicit Pm^{-2} divergence at fixed instantaneous dissipation
+     (with archived-run numbers explicitly labeled as illustrative substitutions
+     at eps_visc_meas, noting Jensen's inequality eps_visc_meas^2 <= mean(eps^2)).
+  4. THM3_KAZANTSEV_PM0_CERTIFIED: Exact FLINT arb certification refining
+     Kopyev et al. (arXiv:2509.13206v3 App. A Eq. 34, Secs. IV & V.1;
+     arXiv:2512.22061 Table 3) and adding model calculations: Hardy/Kneser
      criticality c(s) > 1/4 <=> s > 0, exact 2F1 Sharp-model thresholds
      X_c(s) (with and without distributional delta jump) and zero-node
      ground-state proofs, Rm_c^Sch = (C_0/4) X_c^{1+s}, Boldyrev-Cattaneo
      Dirichlet zeros R_D(beta), validated Moore-Lohner interval Taylor ODE
      certification of Smooth-model X_c(1/3) and X_c(0.39) with exact Riccati
      tail barriers, positive finite Sharp-model growth rates gamma_E(Pm=0,X)
-     for supercritical X/X_c in {1.5, 2.0, 3.0}, near-threshold log-slope,
-     universal high-Rm resistive-scale eigenvalue g_*(4/3), and finite-Pm
-     two-scale Batchelor-Kolmogorov convergence X_c(Pm) -> X_c(0).
+     for supercritical X/X_c in {1.5, 2.0, 3.0}, near-threshold secant slope
+     (compared to Kopyev et al.'s asymptotic c/(1+s) = 559/732), ground-state
+     eigenvalue g_*(4/3) of the specified infinite-inertial-range model
+     S(x) = 1 + x^{4/3} on (0, inf), and five individual sampled brackets of
+     the two-scale Batchelor-Kolmogorov Sharp threshold X_c(Pm) (numerical
+     evidence for Pm -> 0, not a uniform proof for 0 < Pm <= 0.01).
   5. TAMPER_TESTS: 8/8 adversarial perturbations loudly rejected.
 
 All decimal intervals are strictly outward-rounded from exact FLINT arf
@@ -527,9 +532,13 @@ def verify_thm2(prod_runs: list[dict], Lf_exact: arb) -> dict:
             best_c0 = c0
     pref = arb(27) * (best_CL ** 4) / 128
     print(f"  Explicit periodic 3D GN constant (c0={fmt_iv(best_c0, 2)}): C_L <= {fmt_iv(best_CL, 6)}")
-    print(f"  Prefactor 27*C_L^4/128 = {fmt_iv(pref, 4)} (gamma_E <= pref * eps_v^2 / (Pm^2 * eta^5))")
+    print(f"  Prefactor 27*C_L^4/128 = {fmt_iv(pref, 4)} (instantaneous: gamma_E(t) <= pref * eps_v(t)^2 / (Pm^2 * eta^5))")
+    print("  NOTE: Instantaneous inequality (time-averaged: bar_gamma_E <= pref * mean(eps_v^2) / (Pm^2 * eta^5)).")
+    print("  At fixed instantaneous eps_v, eta, L the ceiling scales as Pm^{-2}. By Jensen, eps_visc_meas^2 <= mean(eps_v^2),")
+    print("  so evaluating at sampled mean eps_visc_meas (and U_rms) gives ILLUSTRATIVE SUBSTITUTIONS ONLY — NOT certified")
+    print("  upper bounds on endpoint-mean or OLS-fitted gamma_E (no eps_v(t) time series or 2nd time moment is archived).")
 
-    # Verify bounds across key representative runs (including lowest Pm and highest Rm)
+    # Illustrative substitutions evaluated at sampled mean eps_visc_meas and U_rms (NOT certified run ceilings)
     sample_labels = [
         "N192_eta0.012_Pm1.000",
         "N256_eta0.012_Pm0.250",
@@ -545,21 +554,20 @@ def verify_thm2(prod_runs: list[dict], Lf_exact: arb) -> dict:
         eta = arb_exact_str(r["eta"])
         U = arb_exact_str(r["U_rms"])
         eps_v = arb_exact_str(r["eps_visc_meas"])
-        gE_meas = arb_exact_str(r["gamma_E"])
         gradu_2 = (eps_v / nu).sqrt()
-        # H^1 anti-dynamo ratio
+        # H^1 anti-dynamo ratio using rms gradient sqrt(mean(eps_v)/nu): exceeds threshold => cannot hold at all t
         h1_ratio = gradu_2 / eta
         assert h1_ratio > 1 / c4_sq
-        # Dissipation upper bound (since a = C_L * gradu_2 >> eta, x_* > 1)
+        # Illustrative substitution of constant eps_v = eps_visc_meas into instantaneous bound (interior regime x_* >= 1)
         a_coef = best_CL * gradu_2
         assert 3 * a_coef / (4 * eta) >= 1
-        gE_diss_ub = pref * (eps_v ** 2) / ((nu ** 2) * (eta ** 3))
-        gEn_diss_ub = gE_diss_ub * Lf_exact / U
-        # Lower bound on Childress-Backus ceiling using ||u||_infty >= U_rms
-        cb_floor = (U ** 2) / (2 * eta)
-        assert gE_meas < cb_floor and gE_meas < gE_diss_ub
-        print(f"    {lab:24s} ||gu||_2/eta={fmt_iv(h1_ratio, 1)} CB_min={fmt_iv(cb_floor, 1)} "
-              f"diss_UB(gE)={fmt_sci(gE_diss_ub, 4)} diss_UB(gE*L/U)={fmt_sci(gEn_diss_ub, 4)}")
+        gE_diss_illus = pref * (eps_v ** 2) / ((nu ** 2) * (eta ** 3))
+        gEn_diss_illus = gE_diss_illus * Lf_exact / U
+        # Illustrative substitution of time-averaged U_rms into instantaneous Childress-Backus formula
+        cb_illus = (U ** 2) / (2 * eta)
+        assert cb_illus > 0 and gE_diss_illus > 0
+        print(f"    {lab:24s} ||gu||_2_rms/eta={fmt_iv(h1_ratio, 1)} CB_illus={fmt_iv(cb_illus, 1)} "
+              f"diss_illus(gE)={fmt_sci(gE_diss_illus, 4)} diss_illus(gE*L/U)={fmt_sci(gEn_diss_illus, 4)}")
     return {"z34": z34, "C_L": best_CL, "pref": pref}
 
 
@@ -1034,14 +1042,14 @@ def twoscale_sharp_res(Pm: arb, X: arb) -> arb:
 
 
 def universal_star_check(beta: arb, g: arb, x_end: arb, n_steps: int = 44) -> tuple[bool, arb, arb]:
-    """Check whether g < g_* (solution G(x) develops a strict negative point) or g > g_* (stays positive & growing? Wait!).
+    """Bracket the ground-state eigenvalue g_* of the specified infinite-inertial-range model S(x) = 1 + x^beta on (0, inf).
 
-    For S(x) = 1 + x^beta on (0, inf) with g = gamma_E * r_d^2 / eta:
-      - If g < g_*: ground state has energy below -g, so the zero-origin regular solution G_g(x) HAS a strict zero (Y0 hits < 0)!
-      - If g > g_*: G_g(x) stays strictly positive AND once x is large enough that u = x G'/G > 0 (turns upward,
-        dominated by the growing WKB mode exp(+2 sqrt(g/2)/(2-beta) x^{(2-beta)/2})), by Riccati positivity barrier
-        u' = -u^2 - A u + (0.5 g x^2 - (x^2 S'' + 4 x S'))/S > 0 at u = 0, u(t) > 0 FOREVER so G(x) -> +inf!
-    That gives a 100.000% airtight TWO-SIDED proof bracketing g_* in [g_lo, g_hi]!
+    With g = gamma_E * r_d^2 / eta:
+      - If g < g_*: the origin-regular solution G_g(x) hits a strict negative point (Y0 < 0).
+      - If g > g_*: G_g(x) stays strictly positive on [0, x_e] and enters the Riccati positive-barrier region
+        u' = -u^2 - A u + (0.5 g x^2 - beta(beta+3) x^beta)/S > 0 at u = 0 for all x >= x_e (since beta < 2),
+        so u(t) > 0 forever and G(x) is unbounded (non-normalizable).
+    This certifies g_* for the infinite-inertial-range model only; finite-X -> inf convergence is not proved here.
     """
     from flint import arb_mat
     x0 = arb("1e-4")
@@ -1115,11 +1123,12 @@ def verify_thm3() -> dict:
         print(f"  Sharp s={s_name:4s}: X_c(jump)={fmt_iv(Xc_jump, 12)}, X_c(nojump)={fmt_iv(Xc_nojm, 10)}, "
               f"Rm_c^Sch(C0=6.9+/-0.2)={fmt_iv(Rm_sch, 2)}")
 
-    # Check exact agreement with Kopyev et al. (2025) Table 3 & Sec. 4.1-4.2
+    # Cross-check certified finite-X refinements against Kopyev et al. (arXiv:2509.13206v3, App. A Eq. 34 & Sec. IV;
+    # arXiv:2512.22061, Table 3 & Secs. 4.1-4.2: Sharp X_c = 20.5 at s=1/3, 14.5/14.6 at s=0.39, ~20% delta-jump shift)
     assert sharp_Xc["1/3"][0] > arb("20.4716") and sharp_Xc["1/3"][0] < arb("20.4718")
     assert sharp_Xc["0.39"][0] > arb("14.6362") and sharp_Xc["0.39"][0] < arb("14.6363")
     ratio_jump_Rm = (sharp_Xc["1/3"][0] / sharp_Xc["1/3"][1]) ** (arb(4) / 3)
-    print(f"  Sharp delta-jump shift in Rm_c at s=1/3: (X_j/X_nj)^(4/3) = {fmt_iv(ratio_jump_Rm, 4)} (+22.7%)")
+    print(f"  Sharp delta-jump shift in Rm_c at s=1/3: (X_j/X_nj)^(4/3) = {fmt_iv(ratio_jump_Rm, 4)} (+22.7%; ~20% in Kopyev et al. 2509.13206v3)")
 
     # 4.3 Boldyrev-Cattaneo (2004) Dirichlet zeros G(x) = 0
     bc04 = {}
@@ -1221,9 +1230,14 @@ def verify_thm3() -> dict:
             break
     g_near = iv_from_pair(lo, hi)
     slope_near = g_near / ((arb(4) / 3) * dX_fac.log())
-    print(f"  Near-threshold secant slope (X=1.005*X_c, s=1/3): g_log in {fmt_iv(slope_near, 4)} (b_inf/Lambda^2 units)")
+    # Exact asymptotic (X >> 1) near-onset slope from Kopyev et al. (arXiv:2509.13206v3, Sec. V.1 Eq. 24): c/(1+s)
+    c_kop = (4 + s_kol) * (1 - s_kol) * (4 * s_kol ** 2 + 10 * s_kol + 1) / (2 * (7 - 2 * s_kol ** 2))
+    slope_kop = c_kop / (1 + s_kol)
+    print(f"  Near-threshold secant slope (X=1.005*X_c, s=1/3): g_log in {fmt_iv(slope_near, 4)} "
+          f"(b_inf/Lambda^2 units; Kopyev et al. 2509.13206v3 Eq. 24 X>>1 slope c/(1+s) = 559/732 = {fmt_iv(slope_kop, 4)})")
 
-    # 4.7 Universal high-Rm resistive-scale eigenvalue g_*(4/3) (two-sided certified!)
+    # 4.7 Ground-state eigenvalue g_*(4/3) of the specified infinite-inertial-range model S(x)=1+x^(4/3) on (0, inf)
+    #     (two-sided certified; convergence from finite-X Sharp model as X -> inf is not proved here)
     ok_lo, _, _ = universal_star_check(arb(4) / 3, arb("0.190"), arb("4000"), n_steps=80)
     ok_hi, _, _ = universal_star_check(arb(4) / 3, arb("0.196"), arb("4000"), n_steps=80)
     assert (not ok_lo) and ok_hi
@@ -1235,11 +1249,12 @@ def verify_thm3() -> dict:
         else:
             lo = mid
     g_star = iv_from_pair(lo, hi)
-    print(f"  Universal high-Rm eigenvalue g_*(beta=4/3) in {fmt_iv(g_star, 5)} "
+    print(f"  Infinite-inertial-range model eigenvalue [S(x)=1+x^(4/3) on (0,inf)]: g_*(beta=4/3) in {fmt_iv(g_star, 5)} "
           f"(gamma_E*r_d^2/(2*eta) in {fmt_iv(g_star / 2, 5)})")
+    print("  NOTE: Certified for the specified infinite-inertial-range model (Lambda=inf); finite-X -> inf convergence is not proved here.")
 
-    # 4.8 Finite-Pm 2-scale Batchelor-Kolmogorov convergence X_c(Pm) -> X_c(0) = 20.4717...
-    print("  --- Two-scale Batchelor-Kolmogorov Sharp X_c(Pm) -> X_c(0) (s=1/3) ---")
+    # 4.8 Finite-Pm 2-scale Batchelor-Kolmogorov Sharp model: 5 individual sampled brackets (numerical evidence for Pm -> 0)
+    print("  --- Two-scale Batchelor-Kolmogorov Sharp: sampled brackets X_c(Pm) (s=1/3) ---")
     twoscale = {}
     for pm_s, lo0, hi0 in [
         ("1.0", arb("19.5"), arb("21.0")),
@@ -1266,12 +1281,12 @@ def verify_thm3() -> dict:
         Xc_pm = iv_from_pair(lo, hi)
         twoscale[pm_s] = Xc_pm
         print(f"    Pm={pm_s:6s}: X_c(Pm) in {fmt_iv(Xc_pm, 6)}, X_c(Pm)/X_c(0) in {fmt_iv(Xc_pm / Xc_kol, 6)}")
-    # Verify monotone convergence toward X_c(0) = 20.471674...
-    # At Pm=0.01 and 0.0001, X_c(Pm) already agrees with X_c(0) to < 3e-6 (within the 18-step bisection width).
+    # Check monotone ordering across the sampled points and < 1e-5 proximity to X_c(0) at the two sampled points Pm = 0.01, 0.0001.
+    # No uniform error bound or continuity proof is claimed over all 0 < Pm <= 0.01.
     assert twoscale["1.0"] < twoscale["0.25"] < twoscale["0.0625"] < twoscale["0.01"]
     assert abs(twoscale["0.01"] - Xc_kol) < arb("1e-5")
     assert abs(twoscale["0.0001"] - Xc_kol) < arb("1e-5")
-    print(f"    Pm=0     : X_c(0)  = {fmt_iv(Xc_kol, 6)} (convergence verified within < 1e-5 for Pm <= 0.01)")
+    print(f"    Pm=0     : X_c(0)  = {fmt_iv(Xc_kol, 6)} (sampled Pm=0.01 and 0.0001 each within < 1e-5 of X_c(0); Pm -> 0 approach is numerical evidence, not a uniform proof for 0 < Pm <= 0.01)")
 
     return {
         "sharp_Xc": sharp_Xc,
